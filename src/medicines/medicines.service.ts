@@ -1,6 +1,7 @@
 // NestJS（ネストジェイエス）の機能を使うための道具を読み込む
 // ※「このファイルを他の場所でも使いまわせるようにする（Injectable）」という仕組みで使うよ
-import { Injectable } from '@nestjs/common';
+// NotFoundException は「見つかりません（404）」の返事を作るための道具
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 // 設定ファイル（.envなど）から合言葉や秘密のキーを取り出すための道具を読み込む
 import { ConfigService } from '@nestjs/config';
@@ -69,11 +70,16 @@ export class MedicinesService {
       )
       // 背番号が id と同じ薬だけに絞る
       .eq('id', id)
-      // 1件だけ受け取る（見つからなければ null。404 にするのは次のステップ）
+      // 1件だけ受け取る（見つからなければ null）
       .maybeSingle();
 
     if (error) {
       throw error;
+    }
+
+    // その背番号の薬がなかったら（null）、空っぽのまま 200 で返さずに「見つかりません（404）」と返す
+    if (!data) {
+      throw new NotFoundException(`id ${id} の薬は見つかりません`);
     }
 
     return data;
