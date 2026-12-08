@@ -10,6 +10,7 @@
 | メソッド | パス | 内容 |
 |---|---|---|
 | GET | `/medicines?symptom=頭痛` | 症状に合う薬の一覧を返す（`symptom` を省略すると全件） |
+| GET | `/medicines/:id` | 薬1件の詳細と成分を返す（ない番号は 404、数字でない番号は 400） |
 
 詳しくは [API仕様書](https://github.com/RyogoS/otc-navi-app/blob/main/docs/api-spec.md) を参照してください。
 
