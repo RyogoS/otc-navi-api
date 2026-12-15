@@ -4,7 +4,7 @@ import { AppModule } from './app.module.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
-  // CORSを有効化　受付ルール設定
+  // CORSを有効化 受付ルール設定
   app.enableCors({
     origin: 'http://localhost:5173',
   });
